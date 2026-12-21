@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" viewBox="0 0 860 470" role="img" aria-label="Demo robots: computed path and measured end poses at K=0.5 and K=0.25">
+<style>text{font-family:"DejaVu Sans",Helvetica,Arial,sans-serif;font-size:12px}.t{fill:#f0f6fc;font-size:15px;font-weight:bold}.h{fill:#f0f6fc;font-weight:bold}.d{fill:#9198a1}.v{fill:#f0f6fc}</style>
+<rect width="860" height="470" rx="8" fill="#161b22"/>
+<text x="20.0" y="28.0" class="t" text-anchor="start">Same drive, two speeds: where each robot ended</text>
+<path d="M20 50h28" stroke="#9198a1" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="56.0" y="54.0" class="d" text-anchor="start">path, computed</text>
+<path d="M165.0 50.0h14M172.0 43.0v14" stroke="#f0f6fc" stroke-width="2"/>
+<text x="186.0" y="54.0" class="d" text-anchor="start">end, computed</text>
+<circle cx="300.0" cy="50.0" r="6" fill="#3987e5" stroke="#161b22" stroke-width="2"/>
+<text x="312.0" y="54.0" class="d" text-anchor="start">end at K=0.5, measured</text>
+<rect x="474.5" y="44.5" width="11" height="11" fill="#d95926" stroke="#161b22" stroke-width="2"/>
+<text x="492.0" y="54.0" class="d" text-anchor="start">end at K=0.25, measured</text>
+<path d="M45.0 137.5V400.0" stroke="#30363d"/>
+<text x="45.0" y="418.0" class="d" text-anchor="middle">0</text>
+<path d="M120.0 137.5V400.0" stroke="#30363d"/>
+<text x="120.0" y="418.0" class="d" text-anchor="middle">0.5</text>
+<path d="M195.0 137.5V400.0" stroke="#30363d"/>
+<text x="195.0" y="418.0" class="d" text-anchor="middle">1</text>
+<path d="M270.0 137.5V400.0" stroke="#30363d"/>
+<text x="270.0" y="418.0" class="d" text-anchor="middle">1.5</text>
+<path d="M345.0 137.5V400.0" stroke="#30363d"/>
+<text x="345.0" y="418.0" class="d" text-anchor="middle">2</text>
+<path d="M45.0 400.0h337.5" stroke="#30363d"/>
+<text x="37.0" y="404.0" class="d" text-anchor="end">0</text>
+<path d="M45.0 325.0h337.5" stroke="#30363d"/>
+<text x="37.0" y="329.0" class="d" text-anchor="end">0.5</text>
+<path d="M45.0 250.0h337.5" stroke="#30363d"/>
+<text x="37.0" y="254.0" class="d" text-anchor="end">1</text>
+<path d="M45.0 175.0h337.5" stroke="#30363d"/>
+<text x="37.0" y="179.0" class="d" text-anchor="end">1.5</text>
+<text x="210.0" y="438.0" class="d" text-anchor="middle">metres from the start (both robots, same script)</text>
+<polyline fill="none" stroke="#9198a1" stroke-width="2" stroke-dasharray="6 4" points="45.0,400.0 45.2,400.0 45.8,400.0 46.7,400.0 48.0,400.0 49.7,400.0 51.8,400.0 54.2,400.0 57.0,400.0 60.2,400.0 63.8,400.0 67.5,400.0 71.3,400.0 75.0,400.0 78.8,400.0 82.5,400.0 86.3,400.0 90.0,400.0 93.8,400.0 97.5,400.0 101.3,400.0 105.0,400.0 108.8,400.0 112.5,400.0 116.3,400.0 120.0,400.0 123.8,400.0 127.5,400.0 131.3,400.0 135.0,400.0 138.8,400.0 142.5,400.0 146.3,400.0 150.0,400.0 153.8,400.0 157.5,400.0 161.3,400.0 165.0,400.0 168.8,400.0 172.5,400.0 176.3,400.0 179.8,400.0 183.0,400.0 185.8,399.9 188.3,399.9 190.5,399.7 192.7,399.6 195.0,399.3 197.2,399.0 199.4,398.7 201.6,398.2 203.8,397.7 206.0,397.2 208.2,396.5 210.3,395.8 212.4,395.1 214.5,394.2 216.6,393.4 218.6,392.4 220.6,391.4 222.6,390.3 224.6,389.2 226.5,388.0 228.3,386.8 230.2,385.5 232.0,384.1 233.7,382.7 235.5,381.3 237.1,379.8 238.7,378.2 240.3,376.6 241.8,374.9 243.3,373.2 244.7,371.5 246.1,369.7 247.4,367.9 248.7,366.0 249.9,364.1 251.1,362.2 252.1,360.2 253.2,358.2 254.2,356.0 255.4,353.5 256.6,350.5 258.0,347.2 259.3,343.7 260.7,340.2 262.1,336.8 263.5,333.3 264.9,329.8 266.3,326.3 267.9,322.9 269.5,319.5 271.1,316.2 272.9,312.8 274.7,309.6 276.5,306.3 278.5,303.1 280.5,299.9 282.5,296.8 284.6,293.7 286.8,290.6 289.1,287.6 291.4,284.7 293.7,281.8 296.1,278.9 298.6,276.1 301.1,273.3 303.7,270.6 306.4,267.9 309.1,265.3 311.8,262.8 314.6,260.3 317.4,257.8 320.3,255.4 323.3,253.1 326.3,250.8 329.3,248.6 332.4,246.5 335.5,244.4 338.6,242.4 341.7,240.5 344.4,238.9 346.8,237.5 349.0,236.2 350.7,235.2 352.2,234.4 353.3,233.7 354.1,233.2 354.6,232.9 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8 354.8,232.8"/>
+<circle cx="45.0" cy="400.0" r="4" fill="#f0f6fc"/>
+<text x="53.0" y="392.0" class="d" text-anchor="start">start</text>
+<path d="M347.8 232.8h14M354.8 225.8v14" stroke="#f0f6fc" stroke-width="2"/>
+<rect x="342.8" y="220.8" width="24" height="24" fill="none" stroke="#f0f6fc"/>
+<text x="354.8" y="213.8" class="d" text-anchor="middle">end (enlarged at right)</text>
+<rect x="420" y="72" width="420" height="178" rx="6" fill="none" stroke="#30363d"/>
+<text x="432.0" y="92.0" class="h" text-anchor="start">Robot 1</text>
+<circle cx="478.0" cy="164.0" r="6" fill="#3987e5" stroke="#161b22" stroke-width="2"/>
+<rect x="498.6" y="154.5" width="11" height="11" fill="#d95926" stroke="#161b22" stroke-width="2"/>
+<path d="M493.0 162.0h14M500.0 155.0v14" stroke="#f0f6fc" stroke-width="2"/>
+<path d="M432 234h45" stroke="#f0f6fc" stroke-width="2"/>
+<text x="485.0" y="238.0" class="d" text-anchor="start">5 mm</text>
+<text x="590.0" y="120.0" class="d" text-anchor="start">from the computed end:</text>
+<circle cx="596.0" cy="138.0" r="6" fill="#3987e5" stroke="#161b22" stroke-width="2"/>
+<text x="610.0" y="142.0" class="v" text-anchor="start">K=0.5: 2.5 mm</text>
+<rect x="590.5" y="154.5" width="11" height="11" fill="#d95926" stroke="#161b22" stroke-width="2"/>
+<text x="610.0" y="164.0" class="v" text-anchor="start">K=0.25: 0.5 mm</text>
+<text x="590.0" y="200.0" class="d" text-anchor="start">between the two speeds:</text>
+<text x="590.0" y="222.0" class="v" text-anchor="start">2.9 mm, heading 0.0032 rad</text>
+<rect x="420" y="262" width="420" height="178" rx="6" fill="none" stroke="#30363d"/>
+<text x="432.0" y="282.0" class="h" text-anchor="start">Robot 2</text>
+<circle cx="474.7" cy="347.9" r="6" fill="#3987e5" stroke="#161b22" stroke-width="2"/>
+<rect x="498.6" y="344.5" width="11" height="11" fill="#d95926" stroke="#161b22" stroke-width="2"/>
+<path d="M493.0 352.0h14M500.0 345.0v14" stroke="#f0f6fc" stroke-width="2"/>
+<path d="M432 424h45" stroke="#f0f6fc" stroke-width="2"/>
+<text x="485.0" y="428.0" class="d" text-anchor="start">5 mm</text>
+<text x="590.0" y="310.0" class="d" text-anchor="start">from the computed end:</text>
+<circle cx="596.0" cy="328.0" r="6" fill="#3987e5" stroke="#161b22" stroke-width="2"/>
+<text x="610.0" y="332.0" class="v" text-anchor="start">K=0.5: 2.9 mm</text>
+<rect x="590.5" y="344.5" width="11" height="11" fill="#d95926" stroke="#161b22" stroke-width="2"/>
+<text x="610.0" y="354.0" class="v" text-anchor="start">K=0.25: 0.5 mm</text>
+<text x="590.0" y="390.0" class="d" text-anchor="start">between the two speeds:</text>
+<text x="590.0" y="412.0" class="v" text-anchor="start">3.3 mm, heading 0.0030 rad</text>
+</svg>
