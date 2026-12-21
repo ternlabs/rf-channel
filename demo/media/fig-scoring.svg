@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="550" viewBox="0 0 590 550" role="img" aria-label="score.py takes a watched run at each of two speeds; a VOID run gives VOID, otherwise seven verdicts give PASS or FAIL">
+<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;text-anchor:middle}.t{fill:#f0f6fc}.d{fill:#9198a1}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9198a1"/></marker></defs>
+<rect width="590" height="550" rx="8" fill="#161b22"/>
+<path d="M115 78L115 105L195 105L195 131" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M315 78L315 105L235 105L235 131" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M215 169L215 220" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M307 255L427 255" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M215 290L215 351" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M195 389L195 420L115 420L115 481" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M235 389L235 420L315 420L315 481" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="35" y="22" width="160" height="56" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="115" y="46" class="t">Run at K_A = 0.5</text>
+<text x="115" y="64" class="t">watcher on</text>
+<rect x="230.75" y="22" width="168.5" height="56" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="315" y="46" class="t">Run at K_B = 0.25</text>
+<text x="315" y="64" class="t">watcher on</text>
+<rect x="147.75" y="131" width="134.5" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="215" y="155" class="t">demo/score.py</text>
+<path d="M123.25 255L215 220L306.75 255L215 290Z" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="215" y="260" class="t">A run VOID?</text>
+<rect x="427" y="236" width="126" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="490" y="260" class="t">VOID, exit 2</text>
+<rect x="143.5" y="351" width="143" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="215" y="375" class="t">Seven verdicts</text>
+<rect x="52" y="481" width="126" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="115" y="505" class="t">PASS, exit 0</text>
+<rect x="252" y="481" width="126" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="315" y="505" class="t">FAIL, exit 1</text>
+<rect x="351.25" y="227" width="31.5" height="18" fill="#161b22"/>
+<text x="367" y="241" class="d">yes</text>
+<rect x="203.5" y="309" width="23" height="18" fill="#161b22"/>
+<text x="215" y="323" class="d">no</text>
+<rect x="78" y="439" width="74" height="18" fill="#161b22"/>
+<text x="115" y="453" class="d">all pass</text>
+<rect x="273.75" y="439" width="82.5" height="18" fill="#161b22"/>
+<text x="315" y="453" class="d">any fails</text>
+</svg>

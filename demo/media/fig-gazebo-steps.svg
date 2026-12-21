@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="370" viewBox="0 0 720 370" role="img" aria-label="While the run lasts, the stepper reads the virtual time from the broker, asks Gazebo for physics steps and sees the new sim time">
+<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;text-anchor:middle}.t{fill:#f0f6fc}.d{fill:#9198a1}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9198a1"/></marker></defs>
+<rect width="720" height="370" rx="8" fill="#161b22"/>
+<rect x="20" y="75" width="690" height="275" rx="6" fill="none" stroke="#6e7681" stroke-dasharray="3 3"/>
+<path d="M110 45L110 350" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<path d="M340 45L340 350" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<path d="M590 45L590 350" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<path d="M340 140L110 140" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M110 185L340 185" fill="none" stroke="#9198a1" stroke-width="1.5" stroke-dasharray="2 4" marker-end="url(#a)"/>
+<path d="M340 240L590 240" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M590 315L340 315" fill="none" stroke="#9198a1" stroke-width="1.5" stroke-dasharray="2 4" marker-end="url(#a)"/>
+<rect x="60" y="16" width="100" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="110" y="40" class="t">Broker</text>
+<rect x="290" y="16" width="100" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="340" y="40" class="t">Stepper</text>
+<rect x="540" y="16" width="100" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="590" y="40" class="t">Gazebo</text>
+<text x="115" y="95" class="d">loop while the run lasts</text>
+<rect x="183.75" y="116" width="82.5" height="18" fill="#161b22"/>
+<text x="225" y="130" class="d">get_clock</text>
+<rect x="200.75" y="161" width="48.5" height="18" fill="#161b22"/>
+<text x="225" y="175" class="d">vt_ns</text>
+<rect x="355.75" y="216" width="218.5" height="18" fill="#161b22"/>
+<text x="465" y="230" class="d">WorldControl multi_step n</text>
+<rect x="377" y="267" width="176" height="36" fill="#161b22"/>
+<text x="465" y="281" class="d">clock topic confirms</text>
+<text x="465" y="299" class="d">sim time</text>
+</svg>

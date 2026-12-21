@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" height="300" viewBox="0 0 690 300" role="img" aria-label="One broker gives its clock to a separate vclock_bridge on each ROS side, which publishes it to that side's nodes">
+<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;text-anchor:middle}.t{fill:#f0f6fc}.d{fill:#9198a1}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9198a1"/></marker></defs>
+<rect width="690" height="300" rx="8" fill="#161b22"/>
+<rect x="215" y="16" width="455" height="126" rx="8" fill="none" stroke="#6e7681" stroke-dasharray="3 3"/>
+<text x="442.5" y="38" class="d">ROS side A</text>
+<rect x="215" y="158" width="455" height="126" rx="8" fill="none" stroke="#6e7681" stroke-dasharray="3 3"/>
+<text x="442.5" y="180" class="d">ROS side B</text>
+<path d="M378 100L489 100" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M378 242L489 242" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M60 131L60 100L242 100" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M60 169L60 242L242 242" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="22.5" y="131" width="75" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="60" y="155" class="t">Broker</text>
+<rect x="242.75" y="81" width="134.5" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="310" y="105" class="t">vclock_bridge</text>
+<rect x="489.25" y="81" width="151.5" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="565" y="105" class="t">Nodes of side A</text>
+<rect x="242.75" y="223" width="134.5" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="310" y="247" class="t">vclock_bridge</text>
+<rect x="489.25" y="223" width="151.5" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="565" y="247" class="t">Nodes of side B</text>
+<rect x="397" y="73" width="74" height="18" fill="#161b22"/>
+<text x="434" y="87" class="d">/a/clock</text>
+<rect x="397" y="215" width="74" height="18" fill="#161b22"/>
+<text x="434" y="229" class="d">/b/clock</text>
+<rect x="103.75" y="73" width="82.5" height="18" fill="#161b22"/>
+<text x="145" y="87" class="d">get_clock</text>
+<rect x="103.75" y="215" width="82.5" height="18" fill="#161b22"/>
+<text x="145" y="229" class="d">get_clock</text>
+</svg>

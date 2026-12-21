@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="700" viewBox="0 0 840 700" role="img" aria-label="rf-channel between a base station, phones, ROS 2, Gazebo and the watcher">
+<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;text-anchor:middle}.t{fill:#f0f6fc}.d{fill:#9198a1}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9198a1"/></marker></defs>
+<rect width="840" height="700" rx="8" fill="#161b22"/>
+<rect x="300" y="16" width="300" height="310" rx="8" fill="none" stroke="#6e7681" stroke-dasharray="3 3"/>
+<text x="450" y="38" class="d">rf-channel broker</text>
+<path d="M166 105L235 105L235 90L331.25 90" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M568.75 90L670 90L670 107" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M568.75 72L775 72L775 107" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M670 163L670 170L556 170" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M775 163L775 190L556 190" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M344 170L235 170L235 125L166 125" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M400 307L400 365L300 365L300 411" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M500 307L500 365L600 365L600 411" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M300 449L300 521" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M600 449L600 521" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M450 326L450 636" fill="none" stroke="#9198a1" stroke-width="1.5" stroke-dasharray="2 4" marker-end="url(#a)"/>
+<path d="M211 430L130 430L130 655L331 655" fill="none" stroke="#9198a1" stroke-width="1.5" stroke-dasharray="2 4" marker-end="url(#a)"/>
+<path d="M672 430L760 430L760 655L569 655" fill="none" stroke="#9198a1" stroke-width="1.5" stroke-dasharray="2 4" marker-end="url(#a)"/>
+<rect x="14.25" y="87" width="151.5" height="56" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="90" y="111" class="t">5G base station</text>
+<text x="90" y="129" class="t">(gNB)</text>
+<rect x="331.75" y="62" width="236.5" height="56" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="450" y="86" class="t">Downlink: one copy per UE</text>
+<text x="450" y="104" class="t">gain, noise, delay</text>
+<rect x="344.5" y="151" width="211" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="450" y="175" class="t">Uplink: sum of the UEs</text>
+<rect x="365.75" y="233" width="168.5" height="74" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="450" y="257" class="t">Virtual time</text>
+<text x="450" y="275" class="t">stream position /</text>
+<text x="450" y="293" class="t">sample rate</text>
+<rect x="628.25" y="107" width="83.5" height="56" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="670" y="131" class="t">UE 1</text>
+<text x="670" y="149" class="t">(phone)</text>
+<rect x="733.25" y="107" width="83.5" height="56" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="775" y="131" class="t">UE 2</text>
+<text x="775" y="149" class="t">(phone)</text>
+<rect x="211.5" y="411" width="177" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="300" y="435" class="t">ROS 2 clock bridge</text>
+<rect x="528.5" y="411" width="143" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="600" y="435" class="t">Gazebo stepper</text>
+<rect x="241.25" y="521" width="117.5" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="300" y="545" class="t">ROS 2 nodes</text>
+<rect x="562.5" y="521" width="75" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="600" y="545" class="t">Gazebo</text>
+<rect x="331.75" y="636" width="236.5" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="450" y="660" class="t">Watcher: OK, VOID or FAIL</text>
+<rect x="181" y="61" width="108" height="18" fill="#161b22"/>
+<text x="235" y="75" class="d">I/Q downlink</text>
+<rect x="189.5" y="181" width="91" height="18" fill="#161b22"/>
+<text x="235" y="195" class="d">I/Q uplink</text>
+<rect x="258.75" y="376" width="82.5" height="18" fill="#161b22"/>
+<text x="300" y="390" class="d">get_clock</text>
+<rect x="558.75" y="376" width="82.5" height="18" fill="#161b22"/>
+<text x="600" y="390" class="d">get_clock</text>
+<rect x="271.5" y="474" width="57" height="18" fill="#161b22"/>
+<text x="300" y="488" class="d">/clock</text>
+<rect x="541.75" y="474" width="116.5" height="18" fill="#161b22"/>
+<text x="600" y="488" class="d">physics steps</text>
+<rect x="370.5" y="581" width="159" height="18" fill="#161b22"/>
+<text x="450" y="595" class="d">clock and UE state</text>
+<rect x="97.25" y="531" width="65.5" height="18" fill="#161b22"/>
+<text x="130" y="545" class="d">reports</text>
+<rect x="727.25" y="531" width="65.5" height="18" fill="#161b22"/>
+<text x="760" y="545" class="d">reports</text>
+</svg>

@@ -25,34 +25,7 @@ clock, so a run can be slowed to a fraction of real time and repeated.
 
 *Recorded from a run of `make demo-check` with N=2. The output is shortened.*
 
-```mermaid
-flowchart LR
-    gnb["5G base station (gNB)"]
-    subgraph broker["rf-channel broker"]
-        dl["Downlink: one copy per UE<br/>gain, noise, delay"]
-        sum["Uplink: sum of the UEs"]
-        clk["Virtual time<br/>stream position / sample rate"]
-    end
-    ue1["UE 1 (phone)"]
-    ue2["UE 2 (phone)"]
-
-    gnb -- "I/Q downlink" --> dl
-    dl --> ue1
-    dl --> ue2
-    ue1 --> sum
-    ue2 --> sum
-    sum -- "I/Q uplink" --> gnb
-
-    clk -- "get_clock" --> bridge["ROS 2 clock bridge"]
-    bridge -- "/clock" --> ros["ROS 2 nodes"]
-    clk -- "get_clock" --> stepper["Gazebo stepper"]
-    stepper -- "physics steps" --> gz["Gazebo"]
-
-    watch["Watcher: OK, VOID or FAIL"]
-    broker -. "clock and UE state" .-> watch
-    bridge -. reports .-> watch
-    stepper -. reports .-> watch
-```
+![The rf-channel broker copies the gNB's downlink to two phones and sums their uplinks; its virtual clock drives the ROS 2 clock bridge and the Gazebo stepper, and the watcher follows the broker, the bridge and the stepper.](demo/media/fig-system.svg)
 
 ## Contents
 
@@ -103,14 +76,7 @@ Virtual time is the gNB's downlink stream position divided by the sample rate. I
 starts at 0 when the broker starts and only goes up. `CLOCK_K` sets how many
 virtual seconds pass in one wall second.
 
-```mermaid
-flowchart LR
-    gnb["gNB"] -- "downlink samples" --> broker["Broker"]
-    broker --> vt["Virtual time<br/>samples / sample rate<br/>paced by CLOCK_K"]
-    vt -- "get_clock" --> bridge["ROS 2 clock bridges"]
-    vt -- "get_clock" --> stepper["Gazebo stepper"]
-    vt -- "get_clock" --> watch["Watcher"]
-```
+![The gNB's downlink samples reach the broker, which derives the virtual time read by the ROS 2 clock bridges, the Gazebo stepper and the watcher.](demo/media/fig-clock.svg)
 
 | Variable | Default | Effect |
 |---|---|---|
@@ -148,18 +114,7 @@ Run one `vclock_bridge` on each ROS side, and remap `/clock` on every node of
 that side to the bridge's topic. Do not share one `/clock` across a link. A copy
 that arrives late makes time go back on the far side.
 
-```mermaid
-flowchart LR
-    broker["Broker"]
-    subgraph a["ROS side A"]
-        ba["vclock_bridge"] -- "/a/clock" --> na["Nodes of side A"]
-    end
-    subgraph b["ROS side B"]
-        bb["vclock_bridge"] -- "/b/clock" --> nb["Nodes of side B"]
-    end
-    broker -- "get_clock" --> ba
-    broker -- "get_clock" --> bb
-```
+![One broker gives its clock to a separate vclock_bridge on ROS side A and side B, and each publishes it to its own side's nodes.](demo/media/fig-ros-sides.svg)
 
 `make ros-image` builds `rf-channel-ros`, with the scripts in `/opt/rf-channel`.
 For side A, run the bridge in one shell of an `rf-channel-ros` container:
@@ -183,18 +138,7 @@ Start Gazebo (Harmonic, gz-sim 8) paused and run `gz/gz_stepper.py` beside it.
 The stepper asks for physics steps up to the broker's virtual time. Gazebo may
 lag the clock but never leads it.
 
-```mermaid
-sequenceDiagram
-    participant B as Broker
-    participant S as Stepper
-    participant G as Gazebo
-    loop while the run lasts
-        S->>B: get_clock
-        B-->>S: vt_ns
-        S->>G: WorldControl multi_step n
-        G-->>S: clock topic confirms sim time
-    end
-```
+![In a loop, the stepper reads the virtual time from the broker, asks Gazebo for physics steps and gets the new sim time from Gazebo's clock topic.](demo/media/fig-gazebo-steps.svg)
 
 `make gz-image` builds `rf-channel-gz`, which holds Gazebo and the stepper. Set
 `BROKER_CTRL` to the control socket and `WORLD` to the world's name. The robot
@@ -206,16 +150,7 @@ A part that falls behind the clock keeps running but sees less of it. Such a run
 is not a valid result. `ros/vclock_watch.py` marks it VOID. A part that breaks
 the clock is a FAIL, which outranks VOID.
 
-```mermaid
-flowchart LR
-    broker["Broker"] --> watch["vclock_watch"]
-    stepper["Gazebo stepper"] --> watch
-    bridges["Clock bridges"] --> watch
-    probes["Clock probes"] --> watch
-    watch --> ok["OK<br/>exit 0"]
-    watch --> voided["VOID and the part<br/>exit 2"]
-    watch --> failed["FAIL and the part<br/>exit 1"]
-```
+![vclock_watch takes input from the broker, the Gazebo stepper, the clock bridges and the clock probes, and ends a run as OK (exit 0), VOID (exit 2) or FAIL (exit 1).](demo/media/fig-watcher.svg)
 
 | Part | VOID when | FAIL when |
 |---|---|---|
@@ -237,44 +172,21 @@ reported.
 `make demo-check` runs the whole system on one host with 2 phones. Set `N=3` for
 three.
 
-```mermaid
-flowchart TB
-    subgraph coreside["Core side"]
-        core["Open5GS core"]
-        dn["demo/dn.sh<br/>drive_check on /dn/clock"]
-    end
-    gnb["gNB"]
-    broker["Broker"]
-    subgraph phone["Phone i network namespace, one per phone"]
-        ue["rust-ue"]
-        side["demo/side.sh<br/>clock bridge, probe,<br/>ROS-Gazebo bridge"]
-    end
-    gz["Gazebo<br/>one robot per phone"]
-    stepper["Stepper"]
-    watch["Watcher"]
-
-    core <-- "NGAP, GTP-U" --> gnb
-    gnb <== "I/Q over ZMQ" ==> broker
-    broker <== "I/Q over ZMQ" ==> ue
-    ue <-- "rue0 TUN" --> side
-    dn <-- "ROS 2 and iperf3 over the PDU session<br/>5QI 9: bulk, the default<br/>5QI 5: commands, UDP 5300 down<br/>5QI 6: discovery, UDP 7410-7420" --> side
-    side <-- "cmd_vel, odometry" --> gz
-
-    broker -. "virtual clock" .-> side
-    broker -. "virtual clock" .-> dn
-    broker -. "virtual clock" .-> stepper
-    stepper -. "physics steps" .-> gz
-
-    broker -- "clock, UE state" --> watch
-    stepper -- "reports" --> watch
-    side -- "reports" --> watch
-    dn -- "reports" --> watch
-```
+![The demo layout: core side, gNB, broker, one network namespace per phone with rust-ue, Gazebo, the stepper and the watcher, with the links between them.](demo/media/fig-demo.svg)
 
 Thick links carry I/Q samples, solid links carry IP, and dotted links follow the
 virtual clock. ROS 2 traffic between a robot and the core side crosses the radio.
 Clock, Gazebo and watcher traffic use the Docker network, because they belong to
 the test rig and not to the robot.
+
+The ROS 2 and iperf3 traffic between the core side and a phone uses the PDU
+session, on three data bearers:
+
+| 5QI | Carries | Ports |
+|---|---|---|
+| 9 | Bulk traffic. This is the default bearer | All other traffic |
+| 5 | Commands, downlink | UDP 5300 |
+| 6 | ROS 2 discovery | UDP 7410-7420, even ports |
 
 The demo gives each phone three data bearers, so it needs rust-ue v0.3.0 or
 later. For a phone that handles only one, set `BEARERS=1`. The demo's drives send
@@ -282,16 +194,7 @@ nothing on UDP 5300.
 
 ### Scoring
 
-```mermaid
-flowchart LR
-    a["Run at K_A = 0.5<br/>watcher on"] --> score["demo/score.py"]
-    b["Run at K_B = 0.25<br/>watcher on"] --> score
-    score --> voided{"A run VOID?"}
-    voided -- "yes" --> rvoid["VOID, exit 2"]
-    voided -- "no" --> seven["Seven verdicts"]
-    seven -- "all pass" --> rpass["PASS, exit 0"]
-    seven -- "any fails" --> rfail["FAIL, exit 1"]
-```
+![score.py takes the runs at K = 0.5 and 0.25; a VOID run ends as VOID, otherwise seven verdicts end as PASS or FAIL.](demo/media/fig-scoring.svg)
 
 | Check | Passes when |
 |---|---|

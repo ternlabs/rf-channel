@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" height="330" viewBox="0 0 690 330" role="img" aria-label="vclock_watch takes input from the broker, the Gazebo stepper, the clock bridges and the clock probes, and ends a run as OK, VOID or FAIL">
+<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;text-anchor:middle}.t{fill:#f0f6fc}.d{fill:#9198a1}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9198a1"/></marker></defs>
+<rect width="690" height="330" rx="8" fill="#161b22"/>
+<path d="M172.5 45L235 45L235 165" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<path d="M172.5 125L235 125L235 165" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<path d="M172.5 205L235 205L235 165" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<path d="M172.5 285L235 285L235 165" fill="none" stroke="#9198a1" stroke-width="1.5"/>
+<path d="M235 165L297 165" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M423 165L460 165L460 65L495 65" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M423 165L460 165L460 165L495 165" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M423 165L460 165L460 265L495 265" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="297" y="146" width="126" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="360" y="170" class="t">vclock_watch</text>
+<rect x="27.5" y="26" width="145" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="100" y="50" class="t">Broker</text>
+<rect x="27.5" y="106" width="145" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="100" y="130" class="t">Gazebo stepper</text>
+<rect x="27.5" y="186" width="145" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="100" y="210" class="t">Clock bridges</text>
+<rect x="27.5" y="266" width="145" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="100" y="290" class="t">Clock probes</text>
+<rect x="495" y="37" width="170" height="56" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="580" y="61" class="t">OK</text>
+<text x="580" y="79" class="t">exit 0</text>
+<rect x="495" y="137" width="170" height="56" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="580" y="161" class="t">VOID and the part</text>
+<text x="580" y="179" class="t">exit 2</text>
+<rect x="495" y="237" width="170" height="56" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="580" y="261" class="t">FAIL and the part</text>
+<text x="580" y="279" class="t">exit 1</text>
+</svg>

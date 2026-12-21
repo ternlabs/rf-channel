@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="470" viewBox="0 0 600 470" role="img" aria-label="The gNB's downlink samples set the virtual time that the ROS 2 clock bridges, the Gazebo stepper and the watcher read">
+<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;text-anchor:middle}.t{fill:#f0f6fc}.d{fill:#9198a1}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9198a1"/></marker></defs>
+<rect width="600" height="470" rx="8" fill="#161b22"/>
+<path d="M300 59L300 121" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M300 159L300 223" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M240 297L240 340L105 340L105 401" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M320 297L320 401" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M370 297L370 340L500 340L500 401" fill="none" stroke="#9198a1" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="245" y="21" width="110" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="300" y="45" class="t">gNB</text>
+<rect x="245" y="121" width="110" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="300" y="145" class="t">Broker</text>
+<rect x="198.75" y="223" width="202.5" height="74" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="300" y="247" class="t">Virtual time</text>
+<text x="300" y="265" class="t">samples / sample rate</text>
+<text x="300" y="283" class="t">paced by CLOCK_K</text>
+<rect x="12.25" y="401" width="185.5" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="105" y="425" class="t">ROS 2 clock bridges</text>
+<rect x="248.5" y="401" width="143" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="320" y="425" class="t">Gazebo stepper</text>
+<rect x="445" y="401" width="110" height="38" rx="6" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+<text x="500" y="425" class="t">Watcher</text>
+<rect x="229" y="80" width="142" height="18" fill="#161b22"/>
+<text x="300" y="94" class="d">downlink samples</text>
+<rect x="63.75" y="359" width="82.5" height="18" fill="#161b22"/>
+<text x="105" y="373" class="d">get_clock</text>
+<rect x="278.75" y="359" width="82.5" height="18" fill="#161b22"/>
+<text x="320" y="373" class="d">get_clock</text>
+<rect x="458.75" y="359" width="82.5" height="18" fill="#161b22"/>
+<text x="500" y="373" class="d">get_clock</text>
+</svg>
