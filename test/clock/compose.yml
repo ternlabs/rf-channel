@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: Copyright (C) 2026 Tern Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# The clock test: a fake gNB drives the broker at CLOCK_K; two
+# ROS sides, a and b, each run their own vclock_bridge on their own clock
+# topic, on one Docker network and one DDS domain, as the two ends of a
+# radio link would. test/clock/run.sh drives it and prints the verdicts.
+name: rf-clock
+
+services:
+  gnb:
+    image: rf-channel:latest
+    entrypoint: ["python3", "/test/fake_gnb.py", "tcp://*:2000"]
+    volumes: ["./:/test:ro"]
+
+  broker:
+    image: rf-channel:latest
+    depends_on: [gnb]
+    environment:
+      GNB_TX_ADDR: tcp://gnb:2000
+      GNB_RX_BIND: tcp://*:2001
+      UE_DL_BINDS: tcp://*:2101
+      UE_UL_ADDRS: tcp://127.0.0.1:2201
+      CHANNEL_CTRL_BIND: tcp://*:5555
+      CLOCK_K: ${CLOCK_K:-1.0}
+      REJOIN_RATE_LOG_S: "0"
+
+  side_a: &side
+    image: rf-channel-ros:latest
+    depends_on: [broker]
+    entrypoint: ["/test/side.sh"]
+    volumes: ["./:/test:ro"]
+    environment: &side_env
+      SIDE: a
+      CLOCK: ${CLOCK_A:-/a/clock}
+      BROKER_CTRL: tcp://broker:5555
+      DURATION_S: ${DURATION_S:-20}
+      GRAPH_TOPICS: /b/clock,/clock
+
+  side_b:
+    <<: *side
+    environment:
+      <<: *side_env
+      SIDE: b
+      CLOCK: ${CLOCK_B:-/b/clock}
+      GRAPH_TOPICS: /a/clock,/clock

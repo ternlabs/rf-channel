@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: Copyright (C) 2026 Tern Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# The watcher test: a fake gNB with an UL, the broker, one
+# fake UE, a stepped Gazebo, one robot ROS side (vclock_bridge and
+# clock_probe in /a) and vclock_watch scoring them all. test/watch/run.sh
+# runs clean runs and injects one fault per run.
+name: rf-watch
+
+x-gz-env: &gz_env
+  GZ_PARTITION: rf-watch
+  BROKER_CTRL: tcp://broker:5555
+  WATCH_ADDR: tcp://watch:5600
+
+services:
+  gnb:
+    image: rf-channel:latest
+    entrypoint: ["python3", "/test/fake_gnb.py", "tcp://*:2000", "tcp://broker:2001"]
+    volumes: ["../clock:/test:ro"]
+
+  broker:
+    image: rf-channel:latest
+    depends_on: [gnb]
+    environment:
+      GNB_TX_ADDR: tcp://gnb:2000
+      GNB_RX_BIND: tcp://*:2001
+      UE_DL_BINDS: tcp://*:2101
+      UE_UL_ADDRS: tcp://ue:2201
+      CHANNEL_CTRL_BIND: tcp://*:5555
+      CLOCK_K: ${CLOCK_K:-0.5}
+      REJOIN_RATE_LOG_S: "0"
+
+  ue:
+    image: rf-channel:latest
+    depends_on: [broker]
+    entrypoint: ["python3", "/test/fake_ue.py", "tcp://broker:2101", "tcp://*:2201"]
+    volumes: ["./:/test:ro"]
+
+  gz:
+    image: rf-channel-gz:latest
+    entrypoint: ["bash", "-c", "source /opt/ros/jazzy/setup.bash && exec gz sim -s /opt/ros/jazzy/opt/gz_sim_vendor/share/gz/gz-sim8/worlds/diff_drive.sdf"]
+    environment: *gz_env
+
+  stepper:
+    image: rf-channel-gz:latest
+    depends_on: [broker, gz]
+    entrypoint: ["bash", "-c", "source /opt/ros/jazzy/setup.bash && exec python3 /opt/rf-channel/gz_stepper.py"]
+    environment: *gz_env
+
+  side:
+    image: rf-channel-ros:latest
+    depends_on: [broker]
+    entrypoint: ["/test/side.sh"]
+    volumes: ["./:/test:ro"]
+    environment:
+      <<: *gz_env
+      SIDE: a
+
+  watch:
+    image: rf-channel-ros:latest
+    entrypoint: ["bash", "-c", "source /opt/ros/jazzy/setup.bash && exec python3 /opt/rf-channel/vclock_watch.py"]
+    environment:
+      BROKER_CTRL: tcp://broker:5555
+      EXPECT: gazebo,side_a/bridge,side_a/probe
+      UES: "1"
+      RUN_S: ${RUN_S:-0}
+      LOG: /out/samples.csv
+    volumes: ["${OUT:-/tmp}:/out"]

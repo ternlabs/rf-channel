@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: Copyright (C) 2026 Tern Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# The virtual radio channel between a gNB and its UEs over ZMQ.
+# Its interfaces (env, control JSON, log lines, wire) are a contract:
+# docs/CONTRACT.md.
+
+[package]
+name = "rf-channel"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+serde_json = "1"
+# noise: xoshiro256++ per receiver, ziggurat normals
+rand = { version = "0.8", default-features = false, features = ["std"] }
+rand_distr = { version = "0.4", default-features = false, features = ["std"] }
+rand_xoshiro = "0.6"
+# fading: sine and cosine that round the same on every machine
+libm = "0.2"
+
+[profile.release]
+opt-level = 3
+debug = 1          # symbols for perf; costs nothing at run time
+panic = "abort"

@@ -1,0 +1,28 @@
+rf-channel
+Copyright (C) 2026 Tern Labs
+
+Licensed under the Apache License, Version 2.0 (SPDX: Apache-2.0). The full
+text is in LICENSE.
+
+Third-party software used, not included in this repository:
+
+- libzmq (ZeroMQ), Mozilla Public License 2.0 (version 4.3.5 and later;
+  earlier versions are LGPL-3.0 with a static linking exception, which
+  also permits dynamic linking from this software). The binary links the
+  system's libzmq dynamically through its C API (src/zmq.rs); no libzmq
+  source is in this repository. The Docker image installs it from the
+  Ubuntu archive (libzmq3-dev to build, libzmq5 to run), whose source
+  package carries its licence and source.
+
+- Rust crates, fetched by cargo at build time (Cargo.lock) and compiled
+  into the binary. Every one is under a permissive licence: serde_json,
+  rand, rand_distr, rand_xoshiro and their dependencies under
+  MIT OR Apache-2.0; memchr Unlicense OR MIT; zerocopy BSD-2-Clause OR
+  Apache-2.0 OR MIT; libm and zmij MIT. Each crate's licence text is in
+  its source package on crates.io.
+
+- The demo and test images (demo/, ros/, gz/, test/) build on ROS 2,
+  Gazebo, Ubuntu packages, pyzmq and iperf3 (BSD-3-Clause, built from its
+  release in gz/Dockerfile), under their own licences; nothing of
+  them is in this repository except the Dockerfiles and scripts that
+  install them.

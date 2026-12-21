@@ -1,0 +1,93 @@
+# SPDX-FileCopyrightText: Copyright (C) 2026 Tern Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# The ocudu gNB for the demo: the cell of rust-ue's public demo (one FDD
+# cell, band 3, 10 MHz, 15 kHz SCS, ZMQ RF), with the RF on rf-channel
+# instead of one UE: the gNB serves DL on tx_port, rf-channel connects to
+# it, and the gNB pulls the UEs' summed UL from rf-channel's rx bind.
+
+cu_cp:
+  amf:
+    addr: 10.63.1.2
+    port: 38412
+    bind_addr: 10.63.1.3
+    supported_tracking_areas:
+      - tac: 7
+        plmn_list:
+          - plmn: "00101"
+            tai_slice_support_list:
+              - sst: 1
+  inactivity_timer: 7200
+
+ru_sdr:
+  device_driver: zmq
+  device_args: tx_port=tcp://10.63.1.3:2000,rx_port=tcp://10.63.1.5:2001,base_srate=11.52e6
+  srate: 11.52
+  tx_gain: 0
+  rx_gain: 0
+
+cell_cfg:
+  dl_arfcn: 368500
+  band: 3
+  channel_bandwidth_MHz: 10
+  common_scs: 15
+  plmn: "00101"
+  tac: 7
+  pdcch:
+    common:
+      ss0_index: 0
+      coreset0_index: 6
+    dedicated:
+      ss2_type: common
+      dci_format_0_1_and_1_1: false
+  prach:
+    prach_config_index: 1
+    total_nof_ra_preambles: 64
+    nof_ssb_per_ro: 1
+    nof_cb_preambles_per_ssb: 64
+  pdsch:
+    mcs_table: qam64
+  pusch:
+    mcs_table: qam64
+
+log:
+  filename: /tmp/gnb.log
+  all_level: warning
+
+# One RLC/PDCP setting for each 5QI the core gives (mongo-init/subscribers.js):
+# 9 the default flow, 5 robot commands, 6 ROS 2 discovery. Only RLC and PDCP
+# are set here; this gNB build refuses per-5QI MAC keys.
+qos:
+  - five_qi: 9
+    rlc:
+      mode: am
+      am:
+        tx: {sn: 18, t-poll-retransmit: 100, max-retx-threshold: 32, poll-pdu: 16, poll-byte: -1, queue-size: 16384, queue-bytes: 6172672, max_window: 0}
+        rx: {sn: 18, t-reassembly: 20, t-status-prohibit: 10}
+    pdcp:
+      tx: {sn: 18, discard_timer: 1500}
+      rx: {sn: 18, t_reordering: 220}
+    f1u_du: {backoff_timer: 10}
+    f1u_cu_up: {backoff_timer: 10}
+  - five_qi: 5
+    rlc:
+      mode: am
+      am:
+        tx: {sn: 18, t-poll-retransmit: 100, max-retx-threshold: 32, poll-pdu: 16, poll-byte: -1, queue-size: 16384, queue-bytes: 6172672, max_window: 0}
+        rx: {sn: 18, t-reassembly: 20, t-status-prohibit: 10}
+    pdcp:
+      tx: {sn: 18, discard_timer: 1500}
+      rx: {sn: 18, t_reordering: 220}
+    f1u_du: {backoff_timer: 10}
+    f1u_cu_up: {backoff_timer: 10}
+  - five_qi: 6
+    rlc:
+      mode: am
+      am:
+        tx: {sn: 18, t-poll-retransmit: 100, max-retx-threshold: 32, poll-pdu: 16, poll-byte: -1, queue-size: 16384, queue-bytes: 6172672, max_window: 0}
+        rx: {sn: 18, t-reassembly: 20, t-status-prohibit: 10}
+    pdcp:
+      tx: {sn: 18, discard_timer: 1500}
+      rx: {sn: 18, t_reordering: 220}
+    f1u_du: {backoff_timer: 10}
+    f1u_cu_up: {backoff_timer: 10}
